@@ -84,8 +84,6 @@ graph.add_edge('tools' , 'chat_node')
 graph.add_edge('chat_node' , END)
 
 workflow = graph.compile(checkpointer = checkpointer)
-from IPython.display import Image
-Image(workflow.get_graph().draw_mermaid_png())
 
 def retrive_all_threads():
     all_threads = set()
