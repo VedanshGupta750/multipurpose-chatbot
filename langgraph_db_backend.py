@@ -64,12 +64,15 @@ class ChatState(TypedDict):
 thread_id = 2
 CONFIG = {'configurable':{'thread_id': thread_id}} 
 
+## Node-1
 def chat_node(state: ChatState) -> ChatState:
     messages = state['messages']
     response = llm_with_tools.invoke(messages)
     return {'messages': [response]}
 
+## Node-2
 tool_node = ToolNode(tools)
+
 connection = sqlite3.connect(database='chatbot.db' , check_same_thread=False)
 checkpointer = SqliteSaver(conn=connection)
 
